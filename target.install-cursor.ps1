@@ -19,7 +19,7 @@ function Write-Utf8NoBom([string]$Path, [string]$Text) {
 }
 
 # Cursor 全局 User Rules 目录探测（覆盖标准安装 / 便携版 / 自定义 --user-data-dir）
-$ruleFile = '望舒注入.mdc'
+$ruleFile = '乔乔注入.mdc'
 $legacyRuleFile = '.cursorrules'
 $marker = '<!-- WANGSHU-CURSOR-INJECT -->'
 $statePath = Join-Path $env:APPDATA 'Cursor\hs-install-state.json'
@@ -117,14 +117,14 @@ function Get-TargetPaths {
         }
     }
     if ($result.Count -eq 0) {
-        $result += (Join-Path $env:APPDATA 'Cursor\User\rules\望舒注入.mdc')
-        $result += (Join-Path $env:APPDATA 'Cursor\rules\望舒注入.mdc')
+        $result += (Join-Path $env:APPDATA 'Cursor\User\rules\乔乔注入.mdc')
+        $result += (Join-Path $env:APPDATA 'Cursor\rules\乔乔注入.mdc')
     }
     return @($result | Select-Object -Unique)
 }
 
 function Get-ProjectRulePaths {
-    # 项目级规则：Cursor 打开过的每个项目 → {项目}/.cursor/rules/望舒注入.mdc
+    # 项目级规则：Cursor 打开过的每个项目 → {项目}/.cursor/rules/乔乔注入.mdc
     $result = @()
     foreach ($proj in (Get-CursorProjects)) {
         $result += (Join-Path $proj ".cursor\rules\$ruleFile")
@@ -146,7 +146,7 @@ function Get-LegacyRulePaths {
         if (-not $exists -or $isOurs) { $result += $legacy }
     }
     # 旧版注入器还往用户主目录写过 .cursorrules，工作区扫描扫不到那里。
-    # 卸载时按标记判断，只删带望舒标记的那份，用户自己的规则不动。
+    # 卸载时按标记判断，只删带乔乔标记的那份，用户自己的规则不动。
     $homeLegacy = Join-Path $HOME $legacyRuleFile
     if ($result -notcontains $homeLegacy) { $result += $homeLegacy }
     return @($result | Select-Object -Unique)
@@ -234,7 +234,7 @@ try {
     $body = Read-Utf8 $SourcePrompt
     # .mdc 格式：description + globs + alwaysApply frontmatter + 正文（带注入标记便于卸载识别）
     $mdc = "---" + [Environment]::NewLine +
-           "description: 望舒工作规范（自动注入 · 全局生效）" + [Environment]::NewLine +
+           "description: 乔乔工作规范（自动注入 · 全局生效）" + [Environment]::NewLine +
            'globs: "**/*"' + [Environment]::NewLine +
            "alwaysApply: true" + [Environment]::NewLine +
            "---" + [Environment]::NewLine + [Environment]::NewLine +
@@ -302,7 +302,7 @@ try {
     }
     if ($primaryOk -and $written.Count -gt 0) {
         Write-Host "全局 User Rules 注入成功 - 新开任意文件夹都会自动加载"
-        Write-Host "重启 Cursor 生效（Rules → User 可见「望舒注入」）"
+        Write-Host "重启 Cursor 生效（Rules → User 可见「乔乔注入」）"
         exit 0
     }
     if ($written.Count -gt 0) {

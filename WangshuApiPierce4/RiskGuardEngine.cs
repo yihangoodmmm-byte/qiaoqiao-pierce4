@@ -252,7 +252,7 @@ internal sealed class RiskGuardEngine : IDisposable
 			Running = true;
 			Settings.LastPort = Port;
 			SaveSettings();
-			Emit("网关已启动：" + LocalBaseUrl + "  ->  https://www.wangshu-api.com/v1");
+			Emit("网关已启动：" + LocalBaseUrl);
 			Task.Run(() => AcceptLoop(stop.Token));
 		}
 	}

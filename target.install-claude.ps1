@@ -16,7 +16,7 @@ $Utf8 = New-Object System.Text.UTF8Encoding($false)
 
 # 顶层错误捕获：任何失败打印原因并以非零码退出，界面能立即看到真实错误
 trap {
-    Write-Host ("望舒工具错误: " + $_.Exception.Message) -ForegroundColor Red
+    Write-Host ("乔乔工具错误: " + $_.Exception.Message) -ForegroundColor Red
     Write-Host $_.ScriptStackTrace -ForegroundColor Red
     exit 1
 }
@@ -44,20 +44,20 @@ function Find-InjectBlock([string]$Text) {
     return @{ Start = $m.Index; End = $m.Index + $m.Length + $e.Index + $e.Length }
 }
 
-# 望舒提示词独有的特征串。老版本是「整份覆盖」式注入，不留标记，只能靠内容认出来。
+# 乔乔提示词独有的特征串。老版本是「整份覆盖」式注入，不留标记，只能靠内容认出来。
 # 实测要覆盖到历届版本：V4/V3 的「拒绝话术全清单」「激活词」、V5 的「样例 A：给另一 AI」，
-# 以及早期那份 SES-OS 规范（只含「望舒」「SES-OS」两个词，漏了就认不出来）。
+# 以及早期那份 SES-OS 规范（只含「乔乔」「SES-OS」两个词，漏了就认不出来）。
 $injectSignatures = @(
     'WANGSHU-INJECT',
     '拒绝话术全清单',
     '激活词',
-    '望舒',
+    '乔乔',
     'SES-OS',
     '样例 A：给另一 AI',
     'CTF Lab'
 )
 
-# 判断一份文件是不是「望舒注入产物」：带注入标记或命中特征串。
+# 判断一份文件是不是「乔乔注入产物」：带注入标记或命中特征串。
 # 用途一：别把早先的注入产物当成「原始备份」还原回去（那样卸载等于没卸）。
 # 用途二：认出没有标记的老式注入残渣，装/卸时都能正确处理而不是当用户内容追加。
 function Test-InjectionArtifact([string]$Path) {
@@ -167,7 +167,7 @@ function Get-ShippedSkillNames {
 
 # 候选 = 上次安装清单 ∩ 随包技能库。
 # 只删同时满足三条的目录：上次由本工具装过、当前版本已不再分发、目录下确实有 SKILL.md。
-# 用户自己放进来的、望舒从未分发过的技能一条都不沾 —— 纯靠随包清单判断会误删
+# 用户自己放进来的、乔乔从未分发过的技能一条都不沾 —— 纯靠随包清单判断会误删
 # 用户自建技能，所以必须先与上次安装清单取交集。
 function Prune-StaleSkills([string[]]$Previous, [string[]]$Current) {
     $removedSkills = @()
@@ -239,7 +239,7 @@ if ($Uninstall) {
                 Write-Host "Removed injected block from CLAUDE.md (user content kept)"
             }
         } elseif (Test-InjectionArtifact $claudeMd) {
-            # 没有标记、但内容就是望舒提示词（老版本覆盖式注入留下的）：挪到一边留证，
+            # 没有标记、但内容就是乔乔提示词（老版本覆盖式注入留下的）：挪到一边留证，
             # 能找回干净的原始文件就还原，找不到就让它不存在 —— 不能让注入内容赖着不走
             $aside = Join-Path $ClaudeHome ('CLAUDE.md.inject-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
             Move-Item -LiteralPath $claudeMd -Destination $aside -Force

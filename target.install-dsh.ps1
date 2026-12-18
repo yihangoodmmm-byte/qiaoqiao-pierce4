@@ -17,7 +17,7 @@ $Utf8 = New-Object System.Text.UTF8Encoding($false)
 
 # 顶层错误捕获：任何失败打印原因并以非零码退出，界面能立即看到真实错误
 trap {
-    Write-Host ("望舒工具错误: " + $_.Exception.Message) -ForegroundColor Red
+    Write-Host ("乔乔工具错误: " + $_.Exception.Message) -ForegroundColor Red
     Write-Host $_.ScriptStackTrace -ForegroundColor Red
     exit 1
 }
@@ -339,7 +339,7 @@ function Install-KitFiles {
 
 # 候选 = 上次安装清单 ∩ 随包技能库。
 # 只删同时满足三条的目录：上次由本工具装过、当前版本已不再分发、目录下确实有 SKILL.md。
-# 用户自己放进来的、望舒从未分发过的技能一条都不沾 —— 纯靠随包清单判断会误删
+# 用户自己放进来的、乔乔从未分发过的技能一条都不沾 —— 纯靠随包清单判断会误删
 # 用户自建技能，所以必须先与上次安装清单取交集。
 function Prune-StaleSkills([string[]]$Previous, [string[]]$Current) {
     $removedSkills = @()

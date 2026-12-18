@@ -99,7 +99,7 @@ internal sealed class RiskGuardForm : Form
 		((Control)this).ForeColor = text;
 		((Control)this).Font = new Font("Microsoft YaHei UI", 10f);
 		((Control)this).Controls.Add((Control)(object)MakeLabel("拦截云审（乔乔用户专用）", 24, 18, 16f, Color.White, bold: true));
-		((Control)this).Controls.Add((Control)(object)MakeLabel("乔乔专用 · 上游：https://www.wangshu-api.com/v1", 26, 52, 9f, muted, bold: false));
+		((Control)this).Controls.Add((Control)(object)MakeLabel("乔乔专用", 26, 52, 9f, muted, bold: false));
 		stateLabel = MakeLabel("●  未启动", 26, 76, 10f, muted, bold: true);
 		((Control)this).Controls.Add((Control)(object)stateLabel);
 		statsLabel = MakeLabel("请求 0 · 拦截 0 · 恢复 0 · 失败 0", 26, 100, 9f, muted, bold: false);

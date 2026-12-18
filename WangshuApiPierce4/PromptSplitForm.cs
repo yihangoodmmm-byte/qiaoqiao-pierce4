@@ -123,7 +123,7 @@ internal class PromptSplitForm : Form
 		((Control)val).Controls.Add((Control)(object)copyBtn);
 		((Control)val2).Controls.Add((Control)(object)MakeLabel("接口设置", 18, 18, 15, Color.White, bold: true));
 		((Control)val2).Controls.Add((Control)(object)MakeLabel("API Endpoint（固定）", 18, 62, 9, muted, bold: false));
-		((Control)val2).Controls.Add((Control)(object)MakeLabel("https://www.wangshu-api.com/v1", 18, 86, 9, accent, bold: true));
+		((Control)val2).Controls.Add((Control)(object)MakeLabel("已内置 · 不可修改", 18, 86, 9, accent, bold: true));
 		((Control)val2).Controls.Add((Control)(object)MakeLabel("模型（从乔乔获取，可自选）", 18, 126, 9, muted, bold: false));
 		modelBox = new ComboBox
 		{

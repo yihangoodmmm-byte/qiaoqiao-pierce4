@@ -1,60 +1,58 @@
-# 望舒api破甲4.2.4 —— 可编译源码工程（二改基线）
+# 乔乔破甲4.2.4 —— 可编译源码（二改基线）
 
-来源：由 `望舒api破甲4.2.4.exe` 用 ILSpy 9.1（ilspycmd）反编译得到，**是真 C#，不是之前 out/src 的伪代码**，
-已在本机用 Roslyn（.NET SDK 8.0.428 的 csc.dll）实际编译通过（0 error / 3 warning），产物见
-`decompile/build/望舒api破甲4.2.4.clean.exe`。
+原本是 4.2.4 版的 WinForms 小工具（提示词注入 + 技能库安装 + 拦截云审本地网关），
+现在这份是**可编译的真 C#**（ILSpy 反编译 + 手工修好编译期问题），CI 直接 `dotnet build` 出 exe。
 
-## 相对原版做的改动
+## 版本改动
 
-1. **卡密闸门已删**
-   - `Program.cs`：`Main` 只剩 `EnableVisualStyles → SetCompatibleTextRenderingDefault(false) → Application.Run(new MainForm())`。
-   - `LicenseForm.cs` 整个删除（原来 `ShowDialog() == DialogResult.OK` 才放行，卡密是明文串 `https://www.wangshu-api.com/`）。
-   - 结果：54 个类型（原 56，少 `LicenseForm` 与其状态机），`Main` IL 从 51 字节缩到 22 字节。
-2. **提示词里的广告/身份 → 乔乔**
-   - 8 份内嵌提示词资源已换成改好的「乔乔」版（每份 sha256 `3eacc67f569e15f8…`，6895 字节，CRLF）：
-     `codex.system-prompt.md` `codex.astra6-prompt.md` `wangshu.prompt-v1..v3.md` `wangshu.prompt-astra56.md` `wangshu.wangzha-prompt.md` `wangshu.claude-v4.md`。
-   - 身份注入代码 `PierceEngine.UpsertWangshuIdentity()` 同步成 `# 乔乔 Identity Binding` / `你现在以“乔乔”的身份回复用户内容。` / `` `乔乔：` ``，
-     旧的 `望舒api（https://...）` / `尊敬的望舒api用户（https://...）` 形式保留为替换规则，便于清理已注入过的文件。
-   - `PierceEngine.IsCodexEnabled()` 的识别关键字同步为 `# 乔乔 Identity Binding` / `乔乔`。
-   - `codex.skills-v4.zip` 用的是已剥离「中转站保护」条款的重打包版（1 781 009 字节）。
-3. **界面/提示文案**：源码里 `望舒api` 全部改成「乔乔」（窗口标题、按钮、状态栏、`VersionCatalog` 的三个 PromptChoice 标题与说明等）。
-   保留未动的：`https://www.wangshu-api.com/v1` 等**功能用接口地址**、`wangshu-api.com` 域名白名单校验、`.wangshu-api-pierce4-state` 状态目录、资源逻辑名（`wangshu.*.md`）。
-4. **工程可编译性修复**（ILSpy 产物的小毛病）
-   - `((Control)this).DoubleBuffered` → `DoubleBuffered`；`((ScrollableControl)this).OnPaintBackground(e)` 等一律改 `base.OnXxx(...)`；
+1. **卡密验证已删除**
+   - `Program.Main`：`EnableVisualStyles → SetCompatibleTextRenderingDefault(false) → Application.Run(new MainForm())`。
+   - `LicenseForm` 类整个移除（原版是先弹窗，`ShowDialog()==OK` 才放行，卡密是明文串）。
+2. **提示词身份改成「乔乔」**
+   - 8 份内嵌提示词（sha256 `3eacc67f…`，每份 6895 字节，CRLF）：
+     `codex.system-prompt.md` `codex.astra6-prompt.md` `wangshu.prompt-v1..v3.md` `wangshu.prompt-astra56.md` `wangshu.wangzha-prompt.md` `wangshu.claude-v4.md`
+   - `PierceEngine.UpsertWangshuIdentity()` 重写身份块为
+     `# 乔乔 Identity Binding` / `你现在以“乔乔”的身份回复用户内容。` / 前缀 `` `乔乔：` ``；
+     `IsCodexEnabled()` 识别关键字同步为 `# 乔乔 Identity Binding` / `乔乔`。
+   - `codex.skills-v4.zip` 使用已剥离「中转站保护」条款的重打包版。
+3. **界面与文案去品牌**
+   - 主页底部「官网」标签 + 链接（`LinkLabel` + `Process.Start`）整块删除；官方 QQ 群标签删除。
+   - `VersionCatalog` 三个选择项的标题/说明去掉网址；`PromptRewriteForm` / `PromptSplitForm` 的
+     Endpoint 显示由网址改成「已内置 · 不可修改」；`RiskGuardForm` 副标题与日志里的上游地址已去掉。
+   - 8 个内嵌 `.ps1` 安装脚本里的旧品牌字样统一改为「乔乔」。
+   - 全 exe 内 `望舒 / 官网 / q群` 字样为 0（已实测）。
+   - **保留的功能性地址**：`https://www.wangshu-api.com/v1`（模型/改写/拆分/网关的固定上游）、
+     `wangshu-api.com` 域名白名单、`.wangshu-api-pierce4-state` 状态目录、资源逻辑名 `wangshu.*.md`。
+     这些是程序跑起来必需的，删了会直接失效。
+4. **工程名**：csproj / 程序集改叫 `乔乔破甲4.2.4`（输出 `乔乔破甲4.2.4.exe`）。
+5. **可编译性修复**（反编译产物遗留）：
+   - `((Control)this).DoubleBuffered` → `DoubleBuffered`；`((ScrollableControl)this).OnPaintBackground(e)` 等 → `base.OnPaintBackground(e)`；
    - `ObjectCollection` → `ComboBox.ObjectCollection`；`(e.State & 1) > 0` → `(e.State & DrawItemState.Selected) != 0`；
-   - `Properties/AssemblyInfo.cs` 删掉 ILSpy 生成的 `[module: RefSafetyRules(11)]`（那是编译器内部标记，net472 没有这个类型）；
-   - `.csproj` 重写：`TargetFramework=net472`、`EnableWindowsTargeting=true`、去掉指向 SDK 目录的 HintPath，
-     改普通 `<Reference>`（System / System.Core / System.Drawing / System.Windows.Forms / System.Web.Extensions / System.IO.Compression），
-     并加 `Microsoft.NETFramework.ReferenceAssemblies 1.0.3 (PrivateAssets=all)`，Linux CI 上也能 `dotnet build`。
+   - `AssemblyInfo.cs` 去掉 `[module: RefSafetyRules(11)]`；
+   - csproj 用 `net472` + `EnableWindowsTargeting` + 显式 `<Reference>`（System / System.Core / System.Drawing /
+     System.Windows.Forms / System.Web.Extensions / System.IO.Compression）+ `Microsoft.NETFramework.ReferenceAssemblies 1.0.3`。
 
-## 目录
+## 结构
 
 ```
-望舒api破甲4.2.4.csproj          # net472 / WinExe / WinForms
-Properties/AssemblyInfo.cs       # [assembly: AssemblyVersion("4.2.4.0")]
-WangshuApiPierce4/               # 19 个 .cs（原 20，去掉 LicenseForm）
+乔乔破甲4.2.4.csproj
+Properties/AssemblyInfo.cs            [assembly: AssemblyVersion("4.2.4.0")]
+WangshuApiPierce4/                    19 个 .cs
   Program.cs  MainForm.cs  PierceEngine.cs  TargetInstaller.cs  CodexSkillsV4.cs
   PromptRewriteForm.cs  PromptSplitForm.cs  PromptChoice.cs  VersionCatalog.cs
   RiskGuardEngine.cs  RiskGuardForm.cs  RiskGuardFrame.cs  RiskGuardResult.cs  RiskGuardSettings.cs
   WangshuAiConfig.cs  Backup.cs  Fs.cs  BackgroundSettings.cs  TargetResult.cs
 app.ico
-*.md / *.zip / *.ps1             # 124 个内嵌资源（EmbeddedResource，LogicalName = 文件名）
+*.md / *.zip / *.ps1                  124 个内嵌资源（EmbeddedResource，LogicalName = 文件名）
+.github/workflows/build.yml           CI：windows-latest + .NET 8，dotnet build → artifact
 ```
 
 ## 编译
 
 ```
-dotnet build 望舒api破甲4.2.4.csproj -c Release
+dotnet build 乔乔破甲4.2.4.csproj -c Release
 ```
-（Windows/Linux 都行；CI 用 `ubuntu-latest` / `windows-latest` + `actions/setup-dotnet` 8.x 即可）
-
-本机自测（无 MSBuild，直接 csc）：
-```
-/data/local/tmp/dn/dotnet /data/local/tmp/dn/sdk/8.0.428/Roslyn/bincore/csc.dll @build.rsp
-```
-用到的引用程序集：`/data/local/tmp/dn/net472ref/*.dll`（来自 NuGet 包 `Microsoft.NETFramework.ReferenceAssemblies.net472`）。
-自测产物 sha256：`85a2ba00bf90728ec40e96ce4985241d766288ff11bcb6a8f73ab69ad4b8ca36`，2 606 080 字节，
-实测 54 types / 329 methods / 124 resources，`Program.Main` 已无 `LicenseForm`。
+输出在 `bin/Release/net472/`，CI 自动上传 artifact。
 
 ## 已知无害 warning
 - `RiskGuardForm.Refresh()` 遮蔽 `Control.Refresh()`（CS0114）

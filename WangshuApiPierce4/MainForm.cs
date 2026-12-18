@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
@@ -216,30 +215,6 @@ internal sealed class MainForm : Form
 			}
 		};
 		((Control)this).Controls.Add((Control)(object)val11);
-		AddLabel("官网", 55, 619, 9, Muted, bold: false, 50, 25);
-		LinkLabel val12 = new LinkLabel
-		{
-			Text = "www.wangshu-api.com",
-			Left = 104,
-			Top = 619,
-			Width = 260,
-			Height = 26,
-			LinkColor = Accent,
-			ActiveLinkColor = TextMain,
-			BackColor = Color.Transparent,
-			Font = new Font("Microsoft YaHei UI", 9f)
-		};
-		((Control)val12).Click += delegate
-		{
-			try
-			{
-				Process.Start("https://www.wangshu-api.com/");
-			}
-			catch
-			{
-			}
-		};
-		((Control)this).Controls.Add((Control)(object)val12);
 		AddLabel("其他目标", 576, 119, 22, TextMain, bold: true, 330, 42);
 		AddLabel("目标与版本分别选择，安装和恢复只作用于当前目标", 576, 159, 10, Muted, bold: false, 482, 25);
 		AddLabel("目标", 576, 200, 10, Muted, bold: true, 100, 22);
@@ -306,7 +281,6 @@ internal sealed class MainForm : Form
 			val5, val6, val7, val8, val9, val10, val11, val13, val14, val15,
 			val16, val, val2
 		};
-		AddLabel("乔乔官方q群 897093375  ·  此工具为乔乔专用", 30, 688, 9, Color.FromArgb(113, 137, 149), bold: false, 600, 22);
 		((Control)this).MouseDown += new MouseEventHandler(Drag);
 		foreach (Control item in (ArrangedElementCollection)((Control)this).Controls)
 		{

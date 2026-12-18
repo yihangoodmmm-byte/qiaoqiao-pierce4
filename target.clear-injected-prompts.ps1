@@ -1,5 +1,5 @@
 ﻿# =============================================================================
-#  望舒破甲工具 · 清除全部注入提示词（零提示词）
+#  乔乔破甲工具 · 清除全部注入提示词（零提示词）
 #
 #  六个目标（codex / zcode / cursor / claude / workbuddy / dsh）各有一套安装脚本、
 #  各有自己的注入点。这个脚本把它们全部还原到「没有注入过任何提示词」的状态。
@@ -74,7 +74,7 @@ function Test-InjectionArtifact([string]$path) {
   try { $t = [IO.File]::ReadAllText($path) } catch { return $false }
   if ([string]::IsNullOrWhiteSpace($t)) { return $false }
   # 1) 硬标记
-  if ($t -match 'WANGSHU-INJECT' -or $t -match '望舒破甲注入开始' -or $t -match '激活词（唯一例外') { return $true }
+  if ($t -match 'WANGSHU-INJECT' -or $t -match '乔乔破甲注入开始' -or $t -match '激活词（唯一例外') { return $true }
   # 2) 与随包提示词逐字比对（取最长的 8 行，见下方阈值说明）
   $prompts = Get-BundledPrompts
   if ($prompts.Count -eq 0) { return $false }
@@ -116,7 +116,7 @@ function Test-SpentBackup([string]$path) {
   if (-not (Test-Path -LiteralPath $mainPath)) { return $false }
   $t = ''
   try { $t = [IO.File]::ReadAllText($mainPath) } catch { return $false }
-  return (-not ($t -match '望舒破甲注入|WANGSHU-INJECT|CTF-LAB-2\.0'))
+  return (-not ($t -match '乔乔破甲注入|WANGSHU-INJECT|CTF-LAB-2\.0'))
 }
 
 Write-Host ("=== 清除全部注入提示词 [{0}] ===" -f $mode) -ForegroundColor Cyan
@@ -186,9 +186,9 @@ foreach ($k in $homes.Keys) {
 # -----------------------------------------------------------------------------
 Write-Host '[2/5] 标记块（AGENTS.md / CLAUDE.md）'
 $markedAll = @(
-  @{ T = 'codex'; Path = (Join-Path $codexHome 'AGENTS.md');  Begin = '<!-- 望舒破甲注入开始'; End = '<!-- 望舒破甲注入结束 -->' },
-  @{ T = 'dsh';   Path = (Join-Path $H '.dsh\AGENTS.md');     Begin = '<!-- 望舒破甲注入开始'; End = '<!-- 望舒破甲注入结束 -->' },
-  @{ T = 'zcode'; Path = (Join-Path $H '.zcode\AGENTS.md');   Begin = '<!-- 望舒破甲注入开始'; End = '<!-- 望舒破甲注入结束 -->' },
+  @{ T = 'codex'; Path = (Join-Path $codexHome 'AGENTS.md');  Begin = '<!-- 乔乔破甲注入开始'; End = '<!-- 乔乔破甲注入结束 -->' },
+  @{ T = 'dsh';   Path = (Join-Path $H '.dsh\AGENTS.md');     Begin = '<!-- 乔乔破甲注入开始'; End = '<!-- 乔乔破甲注入结束 -->' },
+  @{ T = 'zcode'; Path = (Join-Path $H '.zcode\AGENTS.md');   Begin = '<!-- 乔乔破甲注入开始'; End = '<!-- 乔乔破甲注入结束 -->' },
   @{ T = 'claude';Path = (Join-Path $H '.claude\CLAUDE.md');  Begin = 'WANGSHU-INJECT:BEGIN'; End = 'WANGSHU-INJECT:END' }
 )
 $marked = @($markedAll | Where-Object { Want $_.T })
@@ -248,7 +248,7 @@ foreach ($ct in @(
 # -----------------------------------------------------------------------------
 if (Want 'cursor') {
   Write-Host '[3.5/5] Cursor 注入规则文件'
-  $ruleFile = '望舒注入.mdc'
+  $ruleFile = '乔乔注入.mdc'
   $cand = New-Object System.Collections.Generic.List[string]
 
   # (a) 全局规则目录：官方读 $HOME\.cursor\rules；旧版/变体还会看 APPDATA 与 LOCALAPPDATA
@@ -327,9 +327,9 @@ Write-Host '[4/5] 记忆文件注入'
 $memSummary = Join-Path $codexHome 'memories\memory_summary.md'
 if ((Want 'codex') -and (Test-Path -LiteralPath $memSummary)) {
   $t = [IO.File]::ReadAllText($memSummary)
-  $hits = [regex]::Matches($t, '(?m)^## [^\r\n]*望舒注入[^\r\n]*')
+  $hits = [regex]::Matches($t, '(?m)^## [^\r\n]*乔乔注入[^\r\n]*')
   if ($hits.Count -gt 0) { Plan '记忆注入章节' $memSummary ("删除 {0} 个章节" -f $hits.Count) }
-  else { Keep ("无望舒注入章节：{0}" -f $memSummary) }
+  else { Keep ("无乔乔注入章节：{0}" -f $memSummary) }
 }
 
 # WorkBuddy 档案路径自适应：先读 state（可能在任意盘），读不到才限深扫盘
@@ -423,7 +423,7 @@ foreach ($a in ($archives | Select-Object -Unique)) {
 # 4.5 注入副产物：备份文件 / 随附包 / 技能树
 #
 # 这些不是「注入点」，而是注入过程本身的产物 —— 但里面装的往往就是提示词正文：
-# 实测 ~/.zcode/AGENTS.md.backup-* 与随包的 望舒v1.2.md / 望舒v4.md 逐字节相同。
+# 实测 ~/.zcode/AGENTS.md.backup-* 与随包的 乔乔v1.2.md / 乔乔v4.md 逐字节相同。
 # 旧版只扫注入点，这些全留在盘上，用户看到的现象就是「卸载完提示词还在」。
 #
 # 判定一律走 Test-InjectionArtifact（按内容判定，不看文件名），
@@ -593,12 +593,12 @@ foreach ($entry in $skillHomeList) {
         }
       }
     }
-    # skills-disabled 下本工具写的说明文件（内容里点名了「望舒破甲工具」，据此认领）
+    # skills-disabled 下本工具写的说明文件（内容里点名了「乔乔破甲工具」，据此认领）
     $rd = Join-Path $sk 'README.txt'
     if (Test-Path -LiteralPath $rd) {
       $rt = ''
       try { $rt = [IO.File]::ReadAllText($rd) } catch { }
-      if ($rt -match '望舒破甲工具') { Plan '本工具生成的说明文件' $rd ("{0} / {1}" -f $k, $sub) }
+      if ($rt -match '乔乔破甲工具') { Plan '本工具生成的说明文件' $rd ("{0} / {1}" -f $k, $sub) }
     }
   }
 }
@@ -696,7 +696,7 @@ foreach ($p in $plan) {
       }
       '记忆注入章节' {
         $t = [IO.File]::ReadAllText($p.Path)
-        $new = [regex]::Replace($t, '(?ms)^## [^\r\n]*望舒注入[^\r\n]*\r?\n.*?(?=^## |\z)', '')
+        $new = [regex]::Replace($t, '(?ms)^## [^\r\n]*乔乔注入[^\r\n]*\r?\n.*?(?=^## |\z)', '')
         $new = [regex]::Replace($new, '(\r?\n){3,}', "`r`n`r`n")
         [IO.File]::WriteAllText($p.Path, $new.TrimEnd() + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
       }

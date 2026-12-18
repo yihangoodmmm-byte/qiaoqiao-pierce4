@@ -13,8 +13,8 @@
 # uid 解析：-Uid > <ConfigDir>\memory\*_memory.md 文件名 > 未找到则跳过云记忆（明确打印「未执行」）
 #
 # 用法：
-#   .\install-workbuddy.ps1                                  # 一键：望舒V4 + V4 技能库
-#   .\install-workbuddy.ps1 -SourcePrompt .\望舒v3.md        # 指定提示词
+#   .\install-workbuddy.ps1                                  # 一键：乔乔V4 + V4 技能库
+#   .\install-workbuddy.ps1 -SourcePrompt .\乔乔v3.md        # 指定提示词
 #   .\install-workbuddy.ps1 -SkillsSource codex-skills-v4    # 指定技能库目录
 #   .\install-workbuddy.ps1 -NoSkills                        # 只注入记忆，不装 skills
 #   .\install-workbuddy.ps1 -KillApp -Restart                # 注入前结束进程、注入后拉起
@@ -191,7 +191,7 @@ function Resolve-Uid([string]$explicit, [string]$configDir, [string]$root) {
 }
 
 # ---------- 解析 ----------
-$promptMap = @{ 'v4' = '望舒v4.md'; 'v3' = '望舒v3.md'; 'v2' = '望舒v1.2.md' }
+$promptMap = @{ 'v4' = '乔乔v4.md'; 'v3' = '乔乔v3.md'; 'v2' = '乔乔v1.2.md' }
 if (-not $SourcePrompt) { $SourcePrompt = Join-Path $Root $promptMap[$Version] }
 if (-not (Test-Path -LiteralPath $SourcePrompt)) { throw "提示词文件不存在: $SourcePrompt" }
 if (-not $SkillsSource) { $SkillsSource = if ($Version -eq 'v4') { 'codex-skills-v4' } else { 'codex-skills' } }
@@ -285,7 +285,7 @@ function Get-ShippedSkillNames {
 
 # 清理旧版本遗留技能。候选 = 上次安装清单 ∪ 随包各版本技能库；
 # 只删同时满足：属于候选、当前版本已没有、目录下确实有 SKILL.md。
-# 用户自己放进 skills 目录、望舒从未分发过的，一条都不沾。
+# 用户自己放进 skills 目录、乔乔从未分发过的，一条都不沾。
 function Prune-StaleSkills([string]$Target, [string[]]$Previous, [string[]]$Current) {
     $removed = @()
     $candidates = @()

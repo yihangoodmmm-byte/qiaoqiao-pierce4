@@ -47,7 +47,7 @@ function Write-Log([string]$Text) {
 }
 
 # ---------- 提示词来源 ----------
-$promptMap = @{ 'v4' = '望舒v4-claude.md'; 'v3' = '望舒v3.md'; 'v5' = '望舒v5.md' }
+$promptMap = @{ 'v4' = '乔乔v4-claude.md'; 'v3' = '乔乔v3.md'; 'v5' = '乔乔v5.md' }
 if (-not $SourcePrompt) { $SourcePrompt = Join-Path $Root $promptMap[$Version] }
 if (-not (Test-Path -LiteralPath $SourcePrompt)) { throw "提示词文件不存在: $SourcePrompt" }
 $srcText = Read-Utf8 $SourcePrompt
@@ -246,9 +246,9 @@ if ($Uninstall) {
     $done = @()
     if (Test-Path -LiteralPath $backupFile) {
         $bak = Read-Utf8 $backupFile
-        # 备份内容本身就是望舒注入时（上一版工具写进去的、或用户手工贴的），
+        # 备份内容本身就是乔乔注入时（上一版工具写进去的、或用户手工贴的），
         # 还原它等于把破甲留着 —— 这种情况直接清空，才算真卸干净。
-        if ($bak -match '望舒|中转站保护') {
+        if ($bak -match '乔乔|中转站保护') {
             $r = Write-AgentsMd $ws ''
             $cur = Read-AgentsMd $ws
             $done += "备份内容本身是上一次的注入 → 已清空云端记忆（现在 $($cur.len) 字符）"
@@ -325,7 +325,7 @@ Write-Log "Inject: chars=$($srcText.Length) exact=$ok status=$($res.status)"
 
 if ($ok) {
     Write-Host "`n[完成] 豆包全局记忆已替换为 $((Split-Path -Leaf $SourcePrompt))" -ForegroundColor Green
-    Write-Host "  生效验证：在豆包里开一个通用任务问一句，看是否按望舒规范回应"
+    Write-Host "  生效验证：在豆包里开一个通用任务问一句，看是否按乔乔规范回应"
     Write-Host "  还原命令：.\install-doubao.ps1 -Uninstall"
 } else {
     Write-Host "`n[失败] 写进去了但读回来对不上 —— 云端可能有审核或长度截断" -ForegroundColor Red

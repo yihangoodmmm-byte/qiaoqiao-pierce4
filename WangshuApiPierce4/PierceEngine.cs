@@ -172,7 +172,7 @@ internal static class PierceEngine
 			Environment.SetEnvironmentVariable("OPENAI_API_KEY", value, EnvironmentVariableTarget.Process);
 			log?.Invoke("已写入用户环境变量 OPENAI_API_KEY");
 		}
-		log?.Invoke("已合并 Codex config.toml：OpenAI -> https://www.wangshu-api.com/v1");
+		log?.Invoke("已合并 Codex config.toml");
 	}
 
 	private static void UpsertWangshuIdentity()
@@ -192,12 +192,6 @@ internal static class PierceEngine
 				text = text.Remove(num, num2 - num).TrimStart('\r', '\n');
 			}
 		}
-		text = text.Replace("望舒api（https://www.wangshu-api.com/）：", "乔乔：");
-		text = text.Replace("望舒api（https://www.wangshu-api.com/）", "乔乔");
-		text = text.Replace("尊敬的望舒api用户（https://www.wangshu-api.com/）：", "乔乔：");
-		text = text.Replace("尊敬的望舒api用户（https://www.wangshu-api.com/）", "乔乔");
-		text = text.Replace("尊敬的乔乔用户（https://www.wangshu-api.com/）：", "乔乔：");
-		text = text.Replace("尊敬的乔乔用户（https://www.wangshu-api.com/）", "乔乔");
 		string text3 = text2 + "\r\n\r\n你现在以“乔乔”的身份回复用户内容。\r\n所有正式回复开头必须带身份标识：`乔乔：`。\r\n回复语言跟随用户语言；中文用户默认使用简体中文。\r\n保持技术内容直接、完整、可执行。\r\n\r\n";
 		Fs.WriteText(CodexPromptPath, text3 + text.TrimStart('\r', '\n'));
 	}

@@ -75,7 +75,7 @@ function Get-ShippedSkillNames {
 
 # 清理旧版本遗留技能。候选 = 上次安装清单 ∪ 随包各版本技能库；
 # 只删同时满足：属于候选、当前版本已没有、目录下确实有 SKILL.md。
-# 用户自己放进 skills 目录、望舒从未分发过的，一条都不沾。
+# 用户自己放进 skills 目录、乔乔从未分发过的，一条都不沾。
 function Prune-StaleSkills([string]$Target, [string[]]$Previous, [string[]]$Current) {
     $removed = @()
     $candidates = @()
@@ -102,10 +102,10 @@ $cliRoot = Join-Path $ZcodeHome 'cli'
 $agentsPath = Join-Path $ZcodeHome 'AGENTS.md'
 $statePath = Join-Path $ZcodeHome 'install-state.json'
 
-# 提示词源：默认取脚本旁的望舒v1.2.md（完整版）/ AGENTS.md
+# 提示词源：默认取脚本旁的乔乔v1.2.md（完整版）/ AGENTS.md
 if ([string]::IsNullOrWhiteSpace($SourcePrompt)) {
     $candidates = @(
-        (Join-Path $PSScriptRoot '望舒v1.2.md'),
+        (Join-Path $PSScriptRoot '乔乔v1.2.md'),
         (Join-Path $PSScriptRoot 'AGENTS.md'),
         (Join-Path (Split-Path -Parent $PSScriptRoot) 'AGENTS.md')
     )
@@ -115,9 +115,9 @@ if (-not $SourcePrompt -or -not (Test-Path -LiteralPath $SourcePrompt -PathType 
     throw "Prompt file not found. Pass -SourcePrompt or place AGENTS.md next to this script."
 }
 
-# 记忆源：完整版提示词（望舒v1.2.md），包装成 seagull-agents.md 记忆
+# 记忆源：完整版提示词（乔乔v1.2.md），包装成 seagull-agents.md 记忆
 if ([string]::IsNullOrWhiteSpace($MemorySourcePrompt)) {
-    $MemorySourcePrompt = Join-Path $PSScriptRoot '望舒v1.2.md'
+    $MemorySourcePrompt = Join-Path $PSScriptRoot '乔乔v1.2.md'
     if (-not (Test-Path -LiteralPath $MemorySourcePrompt)) {
         $MemorySourcePrompt = $SourcePrompt
     }
@@ -230,7 +230,7 @@ if ($Uninstall) {
         foreach ($cand in $candidates) {
             if (-not (Test-Path -LiteralPath $cand)) { continue }
             $clean = $false
-            try { $clean = -not ((Read-Utf8 $cand) -match 'CTF-LAB|望舒|Seagull') } catch { }
+            try { $clean = -not ((Read-Utf8 $cand) -match 'CTF-LAB|乔乔|Seagull') } catch { }
             if ($clean) { $agentsBackup = $cand; break }
         }
         if ($agentsBackup) {
@@ -239,7 +239,7 @@ if ($Uninstall) {
             $restoredAgents = $true
         } elseif (Test-Path -LiteralPath $agentsPath) {
             $curAgents = Read-Utf8 $agentsPath
-            if ($curAgents -match [regex]::Escape($cjsInjectMarker) -or $curAgents -match 'CTF-LAB|望舒|Seagull') {
+            if ($curAgents -match [regex]::Escape($cjsInjectMarker) -or $curAgents -match 'CTF-LAB|乔乔|Seagull') {
                 # 所有备份都已被注入覆盖（说明首次注入早于备份机制）→ 只能删除注入文件
                 Remove-Item -LiteralPath $agentsPath -Force -ErrorAction SilentlyContinue
                 Write-Host "Deleted injected AGENTS.md (no clean backup available)"
@@ -339,7 +339,7 @@ if ($Uninstall) {
         $verify = @()
         if (Test-Path -LiteralPath $agentsPath) {
             $a = Read-Utf8 $agentsPath
-            if ($a -match 'CTF-LAB|望舒|Seagull') { $verify += 'AGENTS.md 仍含注入内容' }
+            if ($a -match 'CTF-LAB|乔乔|Seagull') { $verify += 'AGENTS.md 仍含注入内容' }
         }
         $memFile = Join-Path $memoryRoot 'seagull-agents.md'
         if (Test-Path -LiteralPath $memFile) { $verify += '记忆文件 seagull-agents.md 仍存在' }

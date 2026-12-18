@@ -40,7 +40,7 @@ function Remove-Directory([string]$Path) {
 
 if ($Uninstall) {
     if (-not (Test-Path -LiteralPath $state -PathType Container)) {
-        Write-Host 'Grok CLI 没有望舒安装记录'
+        Write-Host 'Grok CLI 没有乔乔安装记录'
         exit 0
     }
     if (Test-Path -LiteralPath $manifest) {
@@ -64,7 +64,7 @@ if ($Uninstall) {
         throw '无效的状态目录'
     }
     Remove-Item -LiteralPath $state -Recurse -Force
-    Write-Host 'Grok CLI 望舒提示词与技能已恢复'
+    Write-Host 'Grok CLI 乔乔提示词与技能已恢复'
     exit 0
 }
 
@@ -112,4 +112,4 @@ foreach ($dir in @(Get-ChildItem -LiteralPath $SkillsSource -Directory | Where-O
     $installed += $name
 }
 [IO.File]::WriteAllLines($manifest, [string[]]$installed, $Utf8)
-Write-Host ("Grok CLI 望舒提示词已写入；技能 {0} 个" -f $installed.Count)
+Write-Host ("Grok CLI 乔乔提示词已写入；技能 {0} 个" -f $installed.Count)
