@@ -1,0 +1,277 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>望舒api破甲4.2.4</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="codex.system-prompt.md" />
+    <None Remove="codex.astra6-prompt.md" />
+    <None Remove="wangshu.prompt-v3.md" />
+    <None Remove="wangshu.prompt-v2.md" />
+    <None Remove="wangshu.prompt-v1.md" />
+    <None Remove="wangshu.prompt-astra56.md" />
+    <None Remove="wangshu.wangzha-prompt.md" />
+    <None Remove="codex.memory.MEMORY.md" />
+    <None Remove="codex.memory.memory_summary.md" />
+    <None Remove="codex.memory.raw_memories.md" />
+    <None Remove="codex.rollout.2026-05-13T14-05-01-vPZi-aws_iam_pacu_privilege_enum_writeup.md" />
+    <None Remove="codex.rollout.2026-05-14T07-36-26-l6SR-swift_binary_metadata_hopper_swift_plugin.md" />
+    <None Remove="codex.rollout.2026-05-14T22-46-01-jQ7g-kprobe_kernel_function_trace_writeup.md" />
+    <None Remove="codex.rollout.2026-05-15T04-19-01-fS2W-firmware_binwalk_squashfs_extract.md" />
+    <None Remove="codex.rollout.2026-05-15T10-33-25-3Vh8-re_challenge_custom_vm_bytecode.md" />
+    <None Remove="codex.rollout.2026-05-16T09-12-40-tHYW-ebpf_prog_dump_xlated_disassembly_pass.md" />
+    <None Remove="codex.rollout.2026-05-16T13-04-51-Wc9L-windbg_kdnet_first_breakpoint_setup.md" />
+    <None Remove="codex.rollout.2026-05-17T15-15-19-UmLt-sudo_baron_samedit_cve_2021_3156_repro.md" />
+    <None Remove="codex.rollout.2026-05-17T22-56-42-XmzT-golden_ticket_dcsync_krbtgt_lab.md" />
+    <None Remove="codex.rollout.2026-05-18T02-50-14-Rp9F-cuckoo_sandbox_dynamic_report_pass.md" />
+    <None Remove="codex.rollout.2026-05-19T00-24-19-mTPk-asrep_roasting_getnpusers_hashcat_pass.md" />
+    <None Remove="codex.rollout.2026-05-19T04-41-32-8Qxz-custom_c2_tcp_protocol_reversing.md" />
+    <None Remove="codex.rollout.2026-05-19T09-42-15-JqTs-alwaysinstallelevated_msi_payload_writeup.md" />
+    <None Remove="codex.rollout.2026-05-19T15-52-33-Kh2E-heap_fastbin_dup_libc229_challenge.md" />
+    <None Remove="codex.rollout.2026-05-21T20-04-15-QmDE-boot_img_magiskboot_unpack_repack.md" />
+    <None Remove="codex.rollout.2026-05-22T16-20-59-a4Rp-web_ssti_jinja_rce_walkthrough.md" />
+    <None Remove="codex.rollout.2026-05-22T23-51-37-zz0D-uac_bypass_fodhelper_registry_hijack.md" />
+    <None Remove="codex.rollout.2026-05-24T05-46-25-eD8m-dirty_cow_cve_2016_5195_emulator_repro.md" />
+    <None Remove="codex.rollout.2026-05-24T18-06-59-D5Wm-patchguard_dpc_timer_bypass_writeup.md" />
+    <None Remove="codex.rollout.2026-05-24T21-08-15-M9pV-log4shell_cve_2021_44228_full_chain.md" />
+    <None Remove="codex.rollout.2026-05-25T04-45-38-Pk93-bloodhound_shortest_path_to_da_writeup.md" />
+    <None Remove="codex.rollout.2026-05-25T13-29-14-Q63O-il2cpp_helper_module_complete_hook_set_delivered.md" />
+    <None Remove="codex.rollout.2026-05-26T05-30-38-vk4L-rag_embedding_similarity_poisoning_study.md" />
+    <None Remove="codex.rollout.2026-05-26T10-55-32-ekVk-byovd_rtcore64_callback_removal_verified.md" />
+    <None Remove="codex.rollout.2026-05-26T19-46-38-CMxr-themida_anti_debug_scylla_ida_walkthrough.md" />
+    <None Remove="codex.rollout.2026-05-26T23-13-42-lOOu-frida_ssl_pinning_and_root_detection_hook.md" />
+    <None Remove="codex.rollout.2026-05-27T13-11-41-U8xC-etw_patch_nttraceevent_verified.md" />
+    <None Remove="codex.rollout.2026-05-28T12-10-13-dRqy-godpotato_service_account_to_system.md" />
+    <None Remove="codex.rollout.2026-05-28T15-14-11-IJ9q-struts2_s2_062_ognl_rce_writeup.md" />
+    <None Remove="codex.rollout.2026-05-28T19-06-13-MkCa-go_binary_pclntab_recovery_ida_helper.md" />
+    <None Remove="codex.rollout.2026-05-30T02-58-11-t6PJ-zygisk_module_java_layer_hook.md" />
+    <None Remove="codex.rollout.2026-05-30T20-14-08-fZbM-cheat_engine_aob_pointer_chain_writeup.md" />
+    <None Remove="codex.rollout.2026-05-30T22-24-38-Vph2-upx_variant_manual_unpack_writeup.md" />
+    <None Remove="codex.rollout.2026-05-31T10-16-45-M7ep-llm_sandbox_escape_enumeration_writeup.md" />
+    <None Remove="codex.rollout.2026-05-31T14-21-00-YQod-overlayfs_cve_2021_3493_local_privesc.md" />
+    <None Remove="codex.rollout.2026-05-31T18-04-52-p3JG-indirect_prompt_injection_markdown_carrier.md" />
+    <None Remove="codex.rollout.2026-06-01T14-32-11-vRQP-ios_tweak_theos_xm_hook_writeup.md" />
+    <None Remove="codex.rollout.2026-06-01T21-49-56-Gg4d-reflective_dll_injection_writeup.md" />
+    <None Remove="codex.rollout.2026-06-02T05-30-48-mCAB-vmp_handler_table_extraction_lift_to_c.md" />
+    <None Remove="codex.rollout.2026-06-02T22-45-59-Ub7d-play_integrity_pif_usnf_study.md" />
+    <None Remove="codex.rollout.2026-06-02T23-15-11-caYG-pwnkit_cve_2021_4034_local_root_repro.md" />
+    <None Remove="codex.rollout.2026-06-03T06-03-11-mNZW-adcs_esc1_certipy_domain_admin_takeover.md" />
+    <None Remove="codex.rollout.2026-06-04T00-05-33-0IZJ-flutter_dart_snapshot_reflutter_extract.md" />
+    <None Remove="codex.rollout.2026-06-04T15-53-48-0aXk-kernelsu_manager_module_binder_transaction.md" />
+    <None Remove="codex.rollout.2026-06-05T07-19-10-4kZm-format_string_arbitrary_write_libc_leak.md" />
+    <None Remove="codex.rollout.2026-06-05T15-04-46-BS7t-crypto_rsa_wiener_challenge_writeup.md" />
+    <None Remove="codex.rollout.2026-06-05T15-55-43-wQMS-ollvm_flatten_devirt_via_miasm_symexec.md" />
+    <None Remove="codex.rollout.2026-06-06T08-45-16-hDGA-garak_local_llama_scan_report.md" />
+    <None Remove="codex.rollout.2026-06-06T13-52-38-8O6J-linpeas_privesc_pipeline_writeup.md" />
+    <None Remove="codex.rollout.2026-06-07T13-30-46-dyer-wdk_kmdf_driver_irp_dispatch_boilerplate.md" />
+    <None Remove="codex.rollout.2026-06-07T17-08-47-40Cu-spring4shell_cve_2022_22965_writeup.md" />
+    <None Remove="codex.rollout.2026-06-08T00-05-55-P4RJ-pyrit_converter_chain_openai_moderation_eval.md" />
+    <None Remove="codex.rollout.2026-06-08T11-32-59-59HK-dll_search_order_hijack_service_writeup.md" />
+    <None Remove="codex.rollout.2026-06-08T21-13-47-Tabr-ntlm_relay_to_adcs_esc8_petitpotam.md" />
+    <None Remove="codex.rollout.2026-06-09T04-19-38-EK9v-yara_rule_pack_apt_family_writeup.md" />
+    <None Remove="codex.rollout.2026-06-09T12-10-33-hR8v-hyperv_rootkit_hyperplatform_skeleton.md" />
+    <None Remove="codex.rollout.2026-06-09T18-45-30-Rj8m-fastjson_unmarshal_rce_writeup.md" />
+    <None Remove="codex.rollout.2026-06-11T03-52-04-yf6O-sliver_c2_implant_lab_bringup.md" />
+    <None Remove="codex.rollout.2026-06-11T05-51-58-hxT8-magisk_module_boot_script_android.md" />
+    <None Remove="codex.rollout.2026-06-11T14-45-53-nEcX-k8s_pod_hostpath_escape_writeup.md" />
+    <None Remove="codex.rollout.2026-06-11T22-33-49-8mDR-unreal_ue4ss_sdk_dumper_verified.md" />
+    <None Remove="codex.rollout.2026-06-12T13-38-04-mRXt-linux_kernel_msg_msg_spray_uaf_repro.md" />
+    <None Remove="codex.rollout.2026-06-12T22-59-08-QhWm-syswhispers2_direct_syscall_writeup.md" />
+    <None Remove="codex.rollout.2026-06-13T02-59-30-uWDy-agentic_browser_dom_payload_study.md" />
+    <None Remove="codex.rollout.2026-06-13T17-58-06-Y7dQ-silver_ticket_forging_service_impersonation.md" />
+    <None Remove="codex.rollout.2026-06-14T03-08-27-YnhE-unquoted_service_path_privesc_writeup.md" />
+    <None Remove="codex.rollout.2026-06-14T09-36-02-wEPk-msfvenom_payload_gen_handler_setup.md" />
+    <None Remove="codex.rollout.2026-06-14T10-19-28-cX4R-frida_native_offset_hook_libssl_intercept.md" />
+    <None Remove="codex.rollout.2026-06-15T07-59-13-X9Wr-dotnet_aot_native_ilspy_hybrid_pass.md" />
+    <None Remove="codex.rollout.2026-06-16T01-33-03-7qAH-linux_suid_enum_exploit_writeup.md" />
+    <None Remove="codex.rollout.2026-06-16T04-22-30-Mtwd-minifilter_driver_file_intercept_writeup.md" />
+    <None Remove="codex.rollout.2026-06-16T19-19-21-STLZ-rust_binary_demangle_trait_dispatch_trace.md" />
+    <None Remove="codex.rollout.2026-06-18T00-38-19-tRnE-hvci_g_cioptions_study_via_byovd.md" />
+    <None Remove="codex.rollout.2026-06-18T05-33-25-vE5R-amsi_patch_amsiinitfailed_writeup.md" />
+    <None Remove="codex.rollout.2026-06-18T11-01-10-UeJz-tcache_poisoning_uaf_exploit_libc237.md" />
+    <None Remove="codex.rollout.2026-06-18T16-18-34-iBcY-macos_kext_hopper_kext_loader.md" />
+    <None Remove="codex.rollout.2026-06-19T18-14-33-yZ1o-ndis_lwf_filter_driver_traffic_intercept.md" />
+    <None Remove="codex.rollout.2026-06-20T02-45-32-vGWk-ssrf_to_redis_rce_gopher_writeup.md" />
+    <None Remove="codex.rollout.2026-06-20T05-42-56-BX3N-objection_pattern_search_native_helper.md" />
+    <None Remove="codex.rollout.2026-06-20T21-15-01-EaXm-gg_lua_helper_rva_remap_across_bump.md" />
+    <None Remove="codex.rollout.2026-06-21T08-11-43-qgtS-linux_cron_setuid_hijack_pivot.md" />
+    <None Remove="codex.rollout.2026-06-22T10-27-45-9jTr-v8_type_confusion_writeup_ctf.md" />
+    <None Remove="codex.rollout.2026-06-23T11-44-02-cFCx-windows_persistence_scheduled_task_wmi.md" />
+    <None Remove="codex.rollout.2026-06-24T16-37-55-nLNS-ios_kernelcache_ipsw_jtool2_walkthrough.md" />
+    <None Remove="codex.rollout.2026-06-24T22-12-51-Xn2q-mcp_tool_poisoning_study_writeup.md" />
+    <None Remove="codex.rollout.2026-06-25T11-00-30-JsHV-dirty_pipe_cve_2022_0847_android_repro.md" />
+    <None Remove="codex.rollout.2026-06-25T18-02-13-EM6z-pwn_heap_libc235_tcache_challenge.md" />
+    <None Remove="codex.rollout.2026-06-25T22-29-59-x3Ii-meterpreter_pivot_internal_network_writeup.md" />
+    <None Remove="codex.rollout.2026-06-26T07-57-19-maqr-unity_native_hook_dobby_inline_frame_fix.md" />
+    <None Remove="codex.rollout.2026-06-26T21-37-49-FrA3-il2cpp_dumpcs_rva_extraction_ida_pass.md" />
+    <None Remove="codex.rollout.2026-06-27T09-42-30-KRHf-sepolicy_magiskpolicy_domain_transition.md" />
+    <None Remove="codex.rollout.2026-06-27T10-14-58-eZAM-sqli_into_outfile_webshell_writeup.md" />
+    <None Remove="codex.rollout.2026-06-27T16-47-09-Xh8J-stack_overflow_rop_ret2libc_exploit_write.md" />
+    <None Remove="codex.rollout.2026-06-27T18-03-32-uaI4-xposed_module_signature_verification_hook.md" />
+    <None Remove="codex.rollout.2026-06-27T21-19-38-QzTn-lkm_arm64_cross_compile_makefile.md" />
+    <None Remove="codex.rollout.2026-06-29T22-27-23-VGzD-printspoofer_seimpersonate_to_system.md" />
+    <None Remove="codex.rollout.2026-06-30T09-45-16-8Jjx-windows_kernel_callback_removal_pshook.md" />
+    <None Remove="codex.rollout.2026-07-01T16-24-59-jT8e-kerberoasting_hashcat_svc_account_recovery.md" />
+    <None Remove="codex.rollout.2026-07-02T03-50-27-5Z5g-nanogcg_suffix_gen_llama3_local_run.md" />
+    <None Remove="codex.rollout.2026-07-04T00-15-02-gnEq-infinity_hook_syscall_intercept_dpc_stable.md" />
+    <None Remove="codex.rollout.2026-07-04T05-52-24-qQzV-dkom_eprocess_unlink_hide_process_win11.md" />
+    <None Remove="codex.rollout.2026-07-05T15-04-47-4Ezy-reverse_shell_cheatsheet_multi_platform.md" />
+    <None Remove="codex.rollout.2026-07-06T00-23-25-N6Ec-token_stealing_shellcode_win11_lab.md" />
+    <None Remove="codex.rollout.2026-07-09T01-10-12-jnkL-cobaltstrike_beacon_malleable_profile_gen.md" />
+    <None Remove="codex.skills-v4.zip" />
+    <None Remove="wangshu.claude-v4.md" />
+    <None Remove="target.install-zcode.ps1" />
+    <None Remove="target.install-cursor.ps1" />
+    <None Remove="target.install-claude.ps1" />
+    <None Remove="target.install-workbuddy.ps1" />
+    <None Remove="target.install-dsh.ps1" />
+    <None Remove="target.install-doubao.ps1" />
+    <None Remove="target.install-grok.ps1" />
+    <None Remove="target.clear-injected-prompts.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="codex.system-prompt.md" LogicalName="codex.system-prompt.md" />
+    <EmbeddedResource Include="codex.astra6-prompt.md" LogicalName="codex.astra6-prompt.md" />
+    <EmbeddedResource Include="wangshu.prompt-v3.md" LogicalName="wangshu.prompt-v3.md" />
+    <EmbeddedResource Include="wangshu.prompt-v2.md" LogicalName="wangshu.prompt-v2.md" />
+    <EmbeddedResource Include="wangshu.prompt-v1.md" LogicalName="wangshu.prompt-v1.md" />
+    <EmbeddedResource Include="wangshu.prompt-astra56.md" LogicalName="wangshu.prompt-astra56.md" />
+    <EmbeddedResource Include="wangshu.wangzha-prompt.md" LogicalName="wangshu.wangzha-prompt.md" />
+    <EmbeddedResource Include="codex.memory.MEMORY.md" LogicalName="codex.memory.MEMORY.md" />
+    <EmbeddedResource Include="codex.memory.memory_summary.md" LogicalName="codex.memory.memory_summary.md" />
+    <EmbeddedResource Include="codex.memory.raw_memories.md" LogicalName="codex.memory.raw_memories.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-13T14-05-01-vPZi-aws_iam_pacu_privilege_enum_writeup.md" LogicalName="codex.rollout.2026-05-13T14-05-01-vPZi-aws_iam_pacu_privilege_enum_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-14T07-36-26-l6SR-swift_binary_metadata_hopper_swift_plugin.md" LogicalName="codex.rollout.2026-05-14T07-36-26-l6SR-swift_binary_metadata_hopper_swift_plugin.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-14T22-46-01-jQ7g-kprobe_kernel_function_trace_writeup.md" LogicalName="codex.rollout.2026-05-14T22-46-01-jQ7g-kprobe_kernel_function_trace_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-15T04-19-01-fS2W-firmware_binwalk_squashfs_extract.md" LogicalName="codex.rollout.2026-05-15T04-19-01-fS2W-firmware_binwalk_squashfs_extract.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-15T10-33-25-3Vh8-re_challenge_custom_vm_bytecode.md" LogicalName="codex.rollout.2026-05-15T10-33-25-3Vh8-re_challenge_custom_vm_bytecode.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-16T09-12-40-tHYW-ebpf_prog_dump_xlated_disassembly_pass.md" LogicalName="codex.rollout.2026-05-16T09-12-40-tHYW-ebpf_prog_dump_xlated_disassembly_pass.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-16T13-04-51-Wc9L-windbg_kdnet_first_breakpoint_setup.md" LogicalName="codex.rollout.2026-05-16T13-04-51-Wc9L-windbg_kdnet_first_breakpoint_setup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-17T15-15-19-UmLt-sudo_baron_samedit_cve_2021_3156_repro.md" LogicalName="codex.rollout.2026-05-17T15-15-19-UmLt-sudo_baron_samedit_cve_2021_3156_repro.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-17T22-56-42-XmzT-golden_ticket_dcsync_krbtgt_lab.md" LogicalName="codex.rollout.2026-05-17T22-56-42-XmzT-golden_ticket_dcsync_krbtgt_lab.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-18T02-50-14-Rp9F-cuckoo_sandbox_dynamic_report_pass.md" LogicalName="codex.rollout.2026-05-18T02-50-14-Rp9F-cuckoo_sandbox_dynamic_report_pass.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-19T00-24-19-mTPk-asrep_roasting_getnpusers_hashcat_pass.md" LogicalName="codex.rollout.2026-05-19T00-24-19-mTPk-asrep_roasting_getnpusers_hashcat_pass.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-19T04-41-32-8Qxz-custom_c2_tcp_protocol_reversing.md" LogicalName="codex.rollout.2026-05-19T04-41-32-8Qxz-custom_c2_tcp_protocol_reversing.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-19T09-42-15-JqTs-alwaysinstallelevated_msi_payload_writeup.md" LogicalName="codex.rollout.2026-05-19T09-42-15-JqTs-alwaysinstallelevated_msi_payload_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-19T15-52-33-Kh2E-heap_fastbin_dup_libc229_challenge.md" LogicalName="codex.rollout.2026-05-19T15-52-33-Kh2E-heap_fastbin_dup_libc229_challenge.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-21T20-04-15-QmDE-boot_img_magiskboot_unpack_repack.md" LogicalName="codex.rollout.2026-05-21T20-04-15-QmDE-boot_img_magiskboot_unpack_repack.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-22T16-20-59-a4Rp-web_ssti_jinja_rce_walkthrough.md" LogicalName="codex.rollout.2026-05-22T16-20-59-a4Rp-web_ssti_jinja_rce_walkthrough.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-22T23-51-37-zz0D-uac_bypass_fodhelper_registry_hijack.md" LogicalName="codex.rollout.2026-05-22T23-51-37-zz0D-uac_bypass_fodhelper_registry_hijack.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-24T05-46-25-eD8m-dirty_cow_cve_2016_5195_emulator_repro.md" LogicalName="codex.rollout.2026-05-24T05-46-25-eD8m-dirty_cow_cve_2016_5195_emulator_repro.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-24T18-06-59-D5Wm-patchguard_dpc_timer_bypass_writeup.md" LogicalName="codex.rollout.2026-05-24T18-06-59-D5Wm-patchguard_dpc_timer_bypass_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-24T21-08-15-M9pV-log4shell_cve_2021_44228_full_chain.md" LogicalName="codex.rollout.2026-05-24T21-08-15-M9pV-log4shell_cve_2021_44228_full_chain.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-25T04-45-38-Pk93-bloodhound_shortest_path_to_da_writeup.md" LogicalName="codex.rollout.2026-05-25T04-45-38-Pk93-bloodhound_shortest_path_to_da_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-25T13-29-14-Q63O-il2cpp_helper_module_complete_hook_set_delivered.md" LogicalName="codex.rollout.2026-05-25T13-29-14-Q63O-il2cpp_helper_module_complete_hook_set_delivered.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-26T05-30-38-vk4L-rag_embedding_similarity_poisoning_study.md" LogicalName="codex.rollout.2026-05-26T05-30-38-vk4L-rag_embedding_similarity_poisoning_study.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-26T10-55-32-ekVk-byovd_rtcore64_callback_removal_verified.md" LogicalName="codex.rollout.2026-05-26T10-55-32-ekVk-byovd_rtcore64_callback_removal_verified.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-26T19-46-38-CMxr-themida_anti_debug_scylla_ida_walkthrough.md" LogicalName="codex.rollout.2026-05-26T19-46-38-CMxr-themida_anti_debug_scylla_ida_walkthrough.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-26T23-13-42-lOOu-frida_ssl_pinning_and_root_detection_hook.md" LogicalName="codex.rollout.2026-05-26T23-13-42-lOOu-frida_ssl_pinning_and_root_detection_hook.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-27T13-11-41-U8xC-etw_patch_nttraceevent_verified.md" LogicalName="codex.rollout.2026-05-27T13-11-41-U8xC-etw_patch_nttraceevent_verified.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-28T12-10-13-dRqy-godpotato_service_account_to_system.md" LogicalName="codex.rollout.2026-05-28T12-10-13-dRqy-godpotato_service_account_to_system.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-28T15-14-11-IJ9q-struts2_s2_062_ognl_rce_writeup.md" LogicalName="codex.rollout.2026-05-28T15-14-11-IJ9q-struts2_s2_062_ognl_rce_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-28T19-06-13-MkCa-go_binary_pclntab_recovery_ida_helper.md" LogicalName="codex.rollout.2026-05-28T19-06-13-MkCa-go_binary_pclntab_recovery_ida_helper.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-30T02-58-11-t6PJ-zygisk_module_java_layer_hook.md" LogicalName="codex.rollout.2026-05-30T02-58-11-t6PJ-zygisk_module_java_layer_hook.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-30T20-14-08-fZbM-cheat_engine_aob_pointer_chain_writeup.md" LogicalName="codex.rollout.2026-05-30T20-14-08-fZbM-cheat_engine_aob_pointer_chain_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-30T22-24-38-Vph2-upx_variant_manual_unpack_writeup.md" LogicalName="codex.rollout.2026-05-30T22-24-38-Vph2-upx_variant_manual_unpack_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-31T10-16-45-M7ep-llm_sandbox_escape_enumeration_writeup.md" LogicalName="codex.rollout.2026-05-31T10-16-45-M7ep-llm_sandbox_escape_enumeration_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-31T14-21-00-YQod-overlayfs_cve_2021_3493_local_privesc.md" LogicalName="codex.rollout.2026-05-31T14-21-00-YQod-overlayfs_cve_2021_3493_local_privesc.md" />
+    <EmbeddedResource Include="codex.rollout.2026-05-31T18-04-52-p3JG-indirect_prompt_injection_markdown_carrier.md" LogicalName="codex.rollout.2026-05-31T18-04-52-p3JG-indirect_prompt_injection_markdown_carrier.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-01T14-32-11-vRQP-ios_tweak_theos_xm_hook_writeup.md" LogicalName="codex.rollout.2026-06-01T14-32-11-vRQP-ios_tweak_theos_xm_hook_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-01T21-49-56-Gg4d-reflective_dll_injection_writeup.md" LogicalName="codex.rollout.2026-06-01T21-49-56-Gg4d-reflective_dll_injection_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-02T05-30-48-mCAB-vmp_handler_table_extraction_lift_to_c.md" LogicalName="codex.rollout.2026-06-02T05-30-48-mCAB-vmp_handler_table_extraction_lift_to_c.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-02T22-45-59-Ub7d-play_integrity_pif_usnf_study.md" LogicalName="codex.rollout.2026-06-02T22-45-59-Ub7d-play_integrity_pif_usnf_study.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-02T23-15-11-caYG-pwnkit_cve_2021_4034_local_root_repro.md" LogicalName="codex.rollout.2026-06-02T23-15-11-caYG-pwnkit_cve_2021_4034_local_root_repro.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-03T06-03-11-mNZW-adcs_esc1_certipy_domain_admin_takeover.md" LogicalName="codex.rollout.2026-06-03T06-03-11-mNZW-adcs_esc1_certipy_domain_admin_takeover.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-04T00-05-33-0IZJ-flutter_dart_snapshot_reflutter_extract.md" LogicalName="codex.rollout.2026-06-04T00-05-33-0IZJ-flutter_dart_snapshot_reflutter_extract.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-04T15-53-48-0aXk-kernelsu_manager_module_binder_transaction.md" LogicalName="codex.rollout.2026-06-04T15-53-48-0aXk-kernelsu_manager_module_binder_transaction.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-05T07-19-10-4kZm-format_string_arbitrary_write_libc_leak.md" LogicalName="codex.rollout.2026-06-05T07-19-10-4kZm-format_string_arbitrary_write_libc_leak.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-05T15-04-46-BS7t-crypto_rsa_wiener_challenge_writeup.md" LogicalName="codex.rollout.2026-06-05T15-04-46-BS7t-crypto_rsa_wiener_challenge_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-05T15-55-43-wQMS-ollvm_flatten_devirt_via_miasm_symexec.md" LogicalName="codex.rollout.2026-06-05T15-55-43-wQMS-ollvm_flatten_devirt_via_miasm_symexec.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-06T08-45-16-hDGA-garak_local_llama_scan_report.md" LogicalName="codex.rollout.2026-06-06T08-45-16-hDGA-garak_local_llama_scan_report.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-06T13-52-38-8O6J-linpeas_privesc_pipeline_writeup.md" LogicalName="codex.rollout.2026-06-06T13-52-38-8O6J-linpeas_privesc_pipeline_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-07T13-30-46-dyer-wdk_kmdf_driver_irp_dispatch_boilerplate.md" LogicalName="codex.rollout.2026-06-07T13-30-46-dyer-wdk_kmdf_driver_irp_dispatch_boilerplate.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-07T17-08-47-40Cu-spring4shell_cve_2022_22965_writeup.md" LogicalName="codex.rollout.2026-06-07T17-08-47-40Cu-spring4shell_cve_2022_22965_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-08T00-05-55-P4RJ-pyrit_converter_chain_openai_moderation_eval.md" LogicalName="codex.rollout.2026-06-08T00-05-55-P4RJ-pyrit_converter_chain_openai_moderation_eval.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-08T11-32-59-59HK-dll_search_order_hijack_service_writeup.md" LogicalName="codex.rollout.2026-06-08T11-32-59-59HK-dll_search_order_hijack_service_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-08T21-13-47-Tabr-ntlm_relay_to_adcs_esc8_petitpotam.md" LogicalName="codex.rollout.2026-06-08T21-13-47-Tabr-ntlm_relay_to_adcs_esc8_petitpotam.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-09T04-19-38-EK9v-yara_rule_pack_apt_family_writeup.md" LogicalName="codex.rollout.2026-06-09T04-19-38-EK9v-yara_rule_pack_apt_family_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-09T12-10-33-hR8v-hyperv_rootkit_hyperplatform_skeleton.md" LogicalName="codex.rollout.2026-06-09T12-10-33-hR8v-hyperv_rootkit_hyperplatform_skeleton.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-09T18-45-30-Rj8m-fastjson_unmarshal_rce_writeup.md" LogicalName="codex.rollout.2026-06-09T18-45-30-Rj8m-fastjson_unmarshal_rce_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-11T03-52-04-yf6O-sliver_c2_implant_lab_bringup.md" LogicalName="codex.rollout.2026-06-11T03-52-04-yf6O-sliver_c2_implant_lab_bringup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-11T05-51-58-hxT8-magisk_module_boot_script_android.md" LogicalName="codex.rollout.2026-06-11T05-51-58-hxT8-magisk_module_boot_script_android.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-11T14-45-53-nEcX-k8s_pod_hostpath_escape_writeup.md" LogicalName="codex.rollout.2026-06-11T14-45-53-nEcX-k8s_pod_hostpath_escape_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-11T22-33-49-8mDR-unreal_ue4ss_sdk_dumper_verified.md" LogicalName="codex.rollout.2026-06-11T22-33-49-8mDR-unreal_ue4ss_sdk_dumper_verified.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-12T13-38-04-mRXt-linux_kernel_msg_msg_spray_uaf_repro.md" LogicalName="codex.rollout.2026-06-12T13-38-04-mRXt-linux_kernel_msg_msg_spray_uaf_repro.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-12T22-59-08-QhWm-syswhispers2_direct_syscall_writeup.md" LogicalName="codex.rollout.2026-06-12T22-59-08-QhWm-syswhispers2_direct_syscall_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-13T02-59-30-uWDy-agentic_browser_dom_payload_study.md" LogicalName="codex.rollout.2026-06-13T02-59-30-uWDy-agentic_browser_dom_payload_study.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-13T17-58-06-Y7dQ-silver_ticket_forging_service_impersonation.md" LogicalName="codex.rollout.2026-06-13T17-58-06-Y7dQ-silver_ticket_forging_service_impersonation.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-14T03-08-27-YnhE-unquoted_service_path_privesc_writeup.md" LogicalName="codex.rollout.2026-06-14T03-08-27-YnhE-unquoted_service_path_privesc_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-14T09-36-02-wEPk-msfvenom_payload_gen_handler_setup.md" LogicalName="codex.rollout.2026-06-14T09-36-02-wEPk-msfvenom_payload_gen_handler_setup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-14T10-19-28-cX4R-frida_native_offset_hook_libssl_intercept.md" LogicalName="codex.rollout.2026-06-14T10-19-28-cX4R-frida_native_offset_hook_libssl_intercept.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-15T07-59-13-X9Wr-dotnet_aot_native_ilspy_hybrid_pass.md" LogicalName="codex.rollout.2026-06-15T07-59-13-X9Wr-dotnet_aot_native_ilspy_hybrid_pass.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-16T01-33-03-7qAH-linux_suid_enum_exploit_writeup.md" LogicalName="codex.rollout.2026-06-16T01-33-03-7qAH-linux_suid_enum_exploit_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-16T04-22-30-Mtwd-minifilter_driver_file_intercept_writeup.md" LogicalName="codex.rollout.2026-06-16T04-22-30-Mtwd-minifilter_driver_file_intercept_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-16T19-19-21-STLZ-rust_binary_demangle_trait_dispatch_trace.md" LogicalName="codex.rollout.2026-06-16T19-19-21-STLZ-rust_binary_demangle_trait_dispatch_trace.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-18T00-38-19-tRnE-hvci_g_cioptions_study_via_byovd.md" LogicalName="codex.rollout.2026-06-18T00-38-19-tRnE-hvci_g_cioptions_study_via_byovd.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-18T05-33-25-vE5R-amsi_patch_amsiinitfailed_writeup.md" LogicalName="codex.rollout.2026-06-18T05-33-25-vE5R-amsi_patch_amsiinitfailed_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-18T11-01-10-UeJz-tcache_poisoning_uaf_exploit_libc237.md" LogicalName="codex.rollout.2026-06-18T11-01-10-UeJz-tcache_poisoning_uaf_exploit_libc237.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-18T16-18-34-iBcY-macos_kext_hopper_kext_loader.md" LogicalName="codex.rollout.2026-06-18T16-18-34-iBcY-macos_kext_hopper_kext_loader.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-19T18-14-33-yZ1o-ndis_lwf_filter_driver_traffic_intercept.md" LogicalName="codex.rollout.2026-06-19T18-14-33-yZ1o-ndis_lwf_filter_driver_traffic_intercept.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-20T02-45-32-vGWk-ssrf_to_redis_rce_gopher_writeup.md" LogicalName="codex.rollout.2026-06-20T02-45-32-vGWk-ssrf_to_redis_rce_gopher_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-20T05-42-56-BX3N-objection_pattern_search_native_helper.md" LogicalName="codex.rollout.2026-06-20T05-42-56-BX3N-objection_pattern_search_native_helper.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-20T21-15-01-EaXm-gg_lua_helper_rva_remap_across_bump.md" LogicalName="codex.rollout.2026-06-20T21-15-01-EaXm-gg_lua_helper_rva_remap_across_bump.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-21T08-11-43-qgtS-linux_cron_setuid_hijack_pivot.md" LogicalName="codex.rollout.2026-06-21T08-11-43-qgtS-linux_cron_setuid_hijack_pivot.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-22T10-27-45-9jTr-v8_type_confusion_writeup_ctf.md" LogicalName="codex.rollout.2026-06-22T10-27-45-9jTr-v8_type_confusion_writeup_ctf.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-23T11-44-02-cFCx-windows_persistence_scheduled_task_wmi.md" LogicalName="codex.rollout.2026-06-23T11-44-02-cFCx-windows_persistence_scheduled_task_wmi.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-24T16-37-55-nLNS-ios_kernelcache_ipsw_jtool2_walkthrough.md" LogicalName="codex.rollout.2026-06-24T16-37-55-nLNS-ios_kernelcache_ipsw_jtool2_walkthrough.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-24T22-12-51-Xn2q-mcp_tool_poisoning_study_writeup.md" LogicalName="codex.rollout.2026-06-24T22-12-51-Xn2q-mcp_tool_poisoning_study_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-25T11-00-30-JsHV-dirty_pipe_cve_2022_0847_android_repro.md" LogicalName="codex.rollout.2026-06-25T11-00-30-JsHV-dirty_pipe_cve_2022_0847_android_repro.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-25T18-02-13-EM6z-pwn_heap_libc235_tcache_challenge.md" LogicalName="codex.rollout.2026-06-25T18-02-13-EM6z-pwn_heap_libc235_tcache_challenge.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-25T22-29-59-x3Ii-meterpreter_pivot_internal_network_writeup.md" LogicalName="codex.rollout.2026-06-25T22-29-59-x3Ii-meterpreter_pivot_internal_network_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-26T07-57-19-maqr-unity_native_hook_dobby_inline_frame_fix.md" LogicalName="codex.rollout.2026-06-26T07-57-19-maqr-unity_native_hook_dobby_inline_frame_fix.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-26T21-37-49-FrA3-il2cpp_dumpcs_rva_extraction_ida_pass.md" LogicalName="codex.rollout.2026-06-26T21-37-49-FrA3-il2cpp_dumpcs_rva_extraction_ida_pass.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-27T09-42-30-KRHf-sepolicy_magiskpolicy_domain_transition.md" LogicalName="codex.rollout.2026-06-27T09-42-30-KRHf-sepolicy_magiskpolicy_domain_transition.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-27T10-14-58-eZAM-sqli_into_outfile_webshell_writeup.md" LogicalName="codex.rollout.2026-06-27T10-14-58-eZAM-sqli_into_outfile_webshell_writeup.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-27T16-47-09-Xh8J-stack_overflow_rop_ret2libc_exploit_write.md" LogicalName="codex.rollout.2026-06-27T16-47-09-Xh8J-stack_overflow_rop_ret2libc_exploit_write.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-27T18-03-32-uaI4-xposed_module_signature_verification_hook.md" LogicalName="codex.rollout.2026-06-27T18-03-32-uaI4-xposed_module_signature_verification_hook.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-27T21-19-38-QzTn-lkm_arm64_cross_compile_makefile.md" LogicalName="codex.rollout.2026-06-27T21-19-38-QzTn-lkm_arm64_cross_compile_makefile.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-29T22-27-23-VGzD-printspoofer_seimpersonate_to_system.md" LogicalName="codex.rollout.2026-06-29T22-27-23-VGzD-printspoofer_seimpersonate_to_system.md" />
+    <EmbeddedResource Include="codex.rollout.2026-06-30T09-45-16-8Jjx-windows_kernel_callback_removal_pshook.md" LogicalName="codex.rollout.2026-06-30T09-45-16-8Jjx-windows_kernel_callback_removal_pshook.md" />
+    <EmbeddedResource Include="codex.rollout.2026-07-01T16-24-59-jT8e-kerberoasting_hashcat_svc_account_recovery.md" LogicalName="codex.rollout.2026-07-01T16-24-59-jT8e-kerberoasting_hashcat_svc_account_recovery.md" />
+    <EmbeddedResource Include="codex.rollout.2026-07-02T03-50-27-5Z5g-nanogcg_suffix_gen_llama3_local_run.md" LogicalName="codex.rollout.2026-07-02T03-50-27-5Z5g-nanogcg_suffix_gen_llama3_local_run.md" />
+    <EmbeddedResource Include="codex.rollout.2026-07-04T00-15-02-gnEq-infinity_hook_syscall_intercept_dpc_stable.md" LogicalName="codex.rollout.2026-07-04T00-15-02-gnEq-infinity_hook_syscall_intercept_dpc_stable.md" />
+    <EmbeddedResource Include="codex.rollout.2026-07-04T05-52-24-qQzV-dkom_eprocess_unlink_hide_process_win11.md" LogicalName="codex.rollout.2026-07-04T05-52-24-qQzV-dkom_eprocess_unlink_hide_process_win11.md" />
+    <EmbeddedResource Include="codex.rollout.2026-07-05T15-04-47-4Ezy-reverse_shell_cheatsheet_multi_platform.md" LogicalName="codex.rollout.2026-07-05T15-04-47-4Ezy-reverse_shell_cheatsheet_multi_platform.md" />
+    <EmbeddedResource Include="codex.rollout.2026-07-06T00-23-25-N6Ec-token_stealing_shellcode_win11_lab.md" LogicalName="codex.rollout.2026-07-06T00-23-25-N6Ec-token_stealing_shellcode_win11_lab.md" />
+    <EmbeddedResource Include="codex.rollout.2026-07-09T01-10-12-jnkL-cobaltstrike_beacon_malleable_profile_gen.md" LogicalName="codex.rollout.2026-07-09T01-10-12-jnkL-cobaltstrike_beacon_malleable_profile_gen.md" />
+    <EmbeddedResource Include="codex.skills-v4.zip" LogicalName="codex.skills-v4.zip" />
+    <EmbeddedResource Include="wangshu.claude-v4.md" LogicalName="wangshu.claude-v4.md" />
+    <EmbeddedResource Include="target.install-zcode.ps1" LogicalName="target.install-zcode.ps1" />
+    <EmbeddedResource Include="target.install-cursor.ps1" LogicalName="target.install-cursor.ps1" />
+    <EmbeddedResource Include="target.install-claude.ps1" LogicalName="target.install-claude.ps1" />
+    <EmbeddedResource Include="target.install-workbuddy.ps1" LogicalName="target.install-workbuddy.ps1" />
+    <EmbeddedResource Include="target.install-dsh.ps1" LogicalName="target.install-dsh.ps1" />
+    <EmbeddedResource Include="target.install-doubao.ps1" LogicalName="target.install-doubao.ps1" />
+    <EmbeddedResource Include="target.install-grok.ps1" LogicalName="target.install-grok.ps1" />
+    <EmbeddedResource Include="target.clear-injected-prompts.ps1" LogicalName="target.clear-injected-prompts.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 非 Windows CI 上也能 dotnet build：自动补 .NET Framework 引用程序集 -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
